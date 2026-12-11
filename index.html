@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>أنجز | خدماتك الرقمية في مكان واحد</title>
+<style>
+:root{--bg:#0d1522;--panel:#151f30;--panel2:#1b2940;--gold:#d6b36a;--gold2:#f0d99f;--text:#f6f3ec;--muted:#aab4c4;--line:#2b3950}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#26344c 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:25px;font-weight:800;letter-spacing:.2px}.brand span{color:var(--gold)}.links{display:flex;gap:24px;color:var(--muted);font-size:14px}.links a:hover{color:var(--gold2)}
+.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.eyebrow{color:var(--gold2);font-size:13px;letter-spacing:1px}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.2;margin:12px 0 18px}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{color:var(--muted);max-width:590px;margin:0 0 26px}
+.btn{border:0;border-radius:12px;padding:12px 20px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17202d;font-weight:800;cursor:pointer;font-size:14px}.btn:hover{filter:brightness(1.06)}.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text)}
+.hero-card{background:linear-gradient(145deg,#1d2a40,#121c2c);border:1px solid #ffffff16;border-radius:24px;padding:26px;box-shadow:0 25px 70px #0005;transform:rotate(-1deg)}
+.hero-card .top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.hero-card .big{font-size:30px;font-weight:800;margin:18px 0 4px}.hero-card .big span{color:var(--gold)}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.mini{background:#ffffff09;border:1px solid #ffffff0c;border-radius:13px;padding:13px;font-size:13px}.mini b{display:block;color:var(--gold2);font-size:18px}
+section{padding:34px 0 48px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.section-head h2{font-size:27px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.service{background:linear-gradient(160deg,var(--panel),#111b2a);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:175px;transition:.2s}.service:hover{transform:translateY(-4px);border-color:#b99a5c}.ico{width:43px;height:43px;display:grid;place-items:center;background:#d6b36a18;border:1px solid #d6b36a35;border-radius:13px;font-size:21px;margin-bottom:13px}.service h3{margin:0 0 5px;font-size:16px}.service p{margin:0;color:var(--muted);font-size:12px}.tag{display:inline-block;color:var(--gold2);font-size:10px;margin-top:13px}
+.tool-area{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tool{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.tool h3{margin:0 0 5px}.tool p{margin:0 0 16px;color:var(--muted);font-size:13px}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}input,textarea,select{width:100%;background:#0e1725;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:100px;resize:vertical}
+.result{background:#0e1725;border:1px dashed #6c5c3c;border-radius:10px;padding:12px;margin-top:12px;color:var(--gold2);min-height:48px}
+footer{border-top:1px solid #ffffff12;padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.note{background:#d6b36a12;border:1px solid #d6b36a35;padding:13px 16px;border-radius:12px;color:#e7d8b7;font-size:12px;margin-top:20px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-card{transform:none}.grid{grid-template-columns:repeat(2,1fr)}.links{gap:12px}.tool-area{grid-template-columns:1fr}}
+@media(max-width:480px){.links a:not(:last-child){display:none}.grid{grid-template-columns:1fr 1fr}.service{padding:15px;min-height:165px}.section-head{align-items:start;flex-direction:column}.hero h1{font-size:38px}}
+
+/* إضافات أدوات أنجز */
+.tool-area .tool{min-width:0}
+.tool button{margin-top:10px}
+.tool .result{overflow-wrap:anywhere}
+.tool select{margin-top:6px}
+.task-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.task-row input{width:auto}
+.task-row button{margin:0;padding:6px 10px}
+.qr-preview{display:block;max-width:220px;width:100%;margin:14px auto;border-radius:12px;background:#fff;padding:8px}
+@media(max-width:480px){.tool-area .tool[style*="grid-column"]{grid-column:auto!important}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#">أنجز<span>.</span></a>
+  <nav class="links"><a href="#services">الخدمات</a><a href="#tools">جرّب الأدوات</a><a href="#about">عن أنجز</a></nav>
+  <a class="btn secondary" href="#tools">ابدأ الآن</a>
+</div></header>
+<main>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">خدمات رقمية • أسرع وأسهل</div>
+      <h1>أنجز مهامك<br><em>بكل سهولة.</em></h1>
+      <p>أدوات رقمية بسيطة تساعدك في مهامك اليومية. كل ما تحتاجه مرتب في مكان واحد، بتجربة عربية واضحة وسهلة.</p>
+      <a class="btn" href="#tools">اكتشف الأدوات ←</a>
+    </div>
+    <div class="hero-card">
+      <div class="top"><span>مساحة إنجازك</span><span>ENJEZ / 01</span></div>
+      <div class="big">وقتك أغلى، <span>أنجز بذكاء.</span></div>
+      <div style="color:var(--muted);font-size:13px">مجموعة أدوات تساعدك تختصر خطواتك اليومية.</div>
+      <div class="mini-grid">
+        <div class="mini"><b>01</b>حسابات سريعة</div>
+        <div class="mini"><b>02</b>كتابة منظمة</div>
+        <div class="mini"><b>03</b>أدوات نصوص</div>
+        <div class="mini"><b>04</b>خدمات قادمة</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-head"><div><h2>خدمات أنجز</h2><p>اختر الأداة التي تحتاجها وابدأ مباشرة.</p></div></div>
+    <div class="grid">
+      <article class="service"><div class="ico">％</div><h3>حاسبة النسبة</h3><p>احسب النسب المئوية والخصومات بسرعة.</p><a class="tag" href="#tools">جرّب الآن ←</a></article>
+      <article class="service"><div class="ico">✎</div><h3>عداد النصوص</h3><p>اعرف عدد الكلمات والحروف في نصك.</p><a class="tag" href="#tools">جرّب الآن ←</a></article>
+      <article class="service"><div class="ico">▤</div><h3>منشئ الخطابات</h3><p>اكتب مسودة خطاب رسمي وعدّلها بسهولة.</p><a class="tag" href="#tools">جرّب الآن ←</a></article>
+      <article class="service"><div class="ico">⌁</div><h3>أدوات الملفات</h3><p>خدمات تنظيم وتحويل ملفات قيد التطوير.</p><span class="tag">قريباً</span></article>
+
+      <article class="service"><div class="ico">٪</div><h3>حاسبة الخصم</h3><p>اعرف السعر بعد الخصم ومقدار التوفير.</p><a class="tag" href="#discountTool">افتح الأداة ←</a></article>
+      <article class="service"><div class="ico">▦</div><h3>حاسبة الأيام</h3><p>احسب المدة بين تاريخين.</p><a class="tag" href="#dateTool">افتح الأداة ←</a></article>
+      <article class="service"><div class="ico">◷</div><h3>المؤقت</h3><p>اضبط مؤقتاً للمهام والمذاكرة.</p><a class="tag" href="#timerTool">افتح الأداة ←</a></article>
+      <article class="service"><div class="ico">✎</div><h3>منسق النصوص</h3><p>نظّم النص وأزل المسافات الزائدة.</p><a class="tag" href="#formatTool">افتح الأداة ←</a></article>
+      <article class="service"><div class="ico">🔑</div><h3>مولد كلمات المرور</h3><p>أنشئ كلمة مرور عشوائية قوية.</p><a class="tag" href="#passwordTool">افتح الأداة ←</a></article>
+      <article class="service"><div class="ico">↔</div><h3>محول الوحدات</h3><p>حوّل وحدات الطول والوزن والحرارة.</p><a class="tag" href="#unitTool">افتح الأداة ←</a></article>
+      <article class="service"><div class="ico">▦</div><h3>مولد QR</h3><p>حوّل رابطاً أو نصاً إلى رمز QR.</p><a class="tag" href="#qrTool">افتح الأداة ←</a></article>
+      <article class="service"><div class="ico">☑</div><h3>قائمة المهام</h3><p>نظّم مهامك واحفظها على جهازك.</p><a class="tag" href="#tasksTool">افتح الأداة ←</a></article>
+      <article class="service"><div class="ico">▤</div><h3>منشئ الفواتير</h3><p>أنشئ فاتورة بسيطة قابلة للطباعة.</p><a class="tag" href="#invoiceTool">افتح الأداة ←</a></article>
+      <article class="service"><div class="ico">◉</div><h3>الساعة العالمية</h3><p>اعرف الوقت في مدن مختلفة.</p><a class="tag" href="#clockTool">افتح الأداة ←</a></article>
+
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="section-head"><div><h2>جرّب أدواتنا</h2><p>أدوات أولية تعمل داخل متصفحك.</p></div></div>
+    <div class="tool-area">
+      <div class="tool">
+        <h3>حاسبة النسبة المئوية</h3><p>احسب كم تساوي نسبة من رقم.</p>
+        <label for="amount">الرقم</label><input id="amount" type="number" min="0" placeholder="مثال: 250">
+        <label for="percent">النسبة المئوية</label><input id="percent" type="number" placeholder="مثال: 15">
+        <button class="btn" style="margin-top:14px" onclick="calcPercent()">احسب النتيجة</button>
+        <div class="result" id="percentResult" aria-live="polite">ستظهر النتيجة هنا.</div>
+      </div>
+      <div class="tool">
+        <h3>عداد الكلمات والحروف</h3><p>اكتب أو الصق النص لمعرفة عدد كلماته وحروفه.</p>
+        <label for="textInput">النص</label><textarea id="textInput" placeholder="اكتب النص هنا..." oninput="countText()"></textarea>
+        <div class="result" id="textResult" aria-live="polite">الكلمات: 0 — الحروف: 0</div>
+      </div>
+      <div class="tool" style="grid-column:1/-1">
+        <h3>منشئ مسودة خطاب</h3><p>اكتب الجهة والموضوع واسمك، ثم أنشئ مسودة قابلة للنسخ والتعديل.</p>
+        <div class="tool-area">
+          <div><label for="recipient">موجّه إلى</label><input id="recipient" placeholder="مثال: إدارة المدرسة"></div>
+          <div><label for="subject">موضوع الخطاب</label><input id="subject" placeholder="مثال: طلب إفادة"></div>
+        </div>
+        <label for="sender">اسم مقدم الطلب (اختياري)</label><input id="sender" placeholder="اكتب اسمك">
+        <button class="btn" style="margin-top:14px" onclick="makeLetter()">إنشاء المسودة</button>
+        <div class="result" id="letterResult" style="white-space:pre-wrap;color:var(--text)">ستظهر مسودة الخطاب هنا.</div>
+        <button class="btn secondary" style="margin-top:10px" onclick="copyLetter()">نسخ المسودة</button>
+      </div>
+    </div>
+    <div class="note">هذه نسخة تجريبية أولية. لا تُدخل معلومات سرية أو بيانات شخصية حساسة. الخدمات المدفوعة والدفع الإلكتروني غير مفعّلين.</div>
+  </section>
+
+  <section id="newTools">
+    <div class="section-head"><div><h2>أدوات إضافية</h2><p>عشر أدوات جديدة تعمل مباشرة داخل المتصفح.</p></div></div>
+    <div class="tool-area">
+      <div class="tool" id="discountTool">
+        <h3>حاسبة الخصومات</h3><p>أدخل السعر الأصلي ونسبة الخصم.</p>
+        <label for="discountPrice">السعر قبل الخصم</label><input id="discountPrice" type="number" min="0" placeholder="مثال: 200">
+        <label for="discountRate">نسبة الخصم ٪</label><input id="discountRate" type="number" min="0" max="100" placeholder="مثال: 20">
+        <button class="btn" onclick="calcDiscount()">احسب السعر</button>
+        <div class="result" id="discountResult" aria-live="polite">ستظهر النتيجة هنا.</div>
+      </div>
+
+      <div class="tool" id="dateTool">
+        <h3>حاسبة الأيام بين تاريخين</h3><p>احسب عدد الأيام بين تاريخين.</p>
+        <label for="dateStart">التاريخ الأول</label><input id="dateStart" type="date">
+        <label for="dateEnd">التاريخ الثاني</label><input id="dateEnd" type="date">
+        <button class="btn" onclick="calcDays()">احسب الأيام</button>
+        <div class="result" id="dateResult" aria-live="polite">ستظهر المدة هنا.</div>
+      </div>
+
+      <div class="tool" id="timerTool">
+        <h3>المؤقت الزمني</h3><p>مؤقت بسيط للمهام والمذاكرة.</p>
+        <label for="timerMinutes">المدة بالدقائق</label><input id="timerMinutes" type="number" min="1" max="1440" value="5">
+        <div class="result" id="timerDisplay" aria-live="polite">05:00</div>
+        <button class="btn" onclick="startTimer()">ابدأ</button>
+        <button class="btn secondary" onclick="pauseTimer()">إيقاف مؤقت</button>
+        <button class="btn secondary" onclick="resetTimer()">إعادة ضبط</button>
+      </div>
+
+      <div class="tool" id="formatTool">
+        <h3>منسق النصوص</h3><p>إزالة المسافات الزائدة وترتيب الأسطر.</p>
+        <label for="formatInput">النص</label><textarea id="formatInput" placeholder="الصق النص هنا..."></textarea>
+        <button class="btn" onclick="formatText()">تنسيق النص</button>
+        <button class="btn secondary" onclick="copyField('formatOutput')">نسخ النص</button>
+        <div class="result" id="formatOutput" style="white-space:pre-wrap">سيظهر النص المنسق هنا.</div>
+      </div>
+
+      <div class="tool" id="passwordTool">
+        <h3>مولد كلمات المرور</h3><p>ينشئ كلمة مرور عشوائية على جهازك.</p>
+        <label for="passwordLength">عدد الأحرف (8 إلى 64)</label><input id="passwordLength" type="number" min="8" max="64" value="16">
+        <button class="btn" onclick="makePassword()">إنشاء كلمة مرور</button>
+        <div class="result" id="passwordResult" aria-live="polite">ستظهر كلمة المرور هنا.</div>
+        <button class="btn secondary" onclick="copyField('passwordResult')">نسخ</button>
+        <div class="note">احفظ كلمة المرور في مكان آمن، ولا تشاركها مع أحد.</div>
+      </div>
+
+      <div class="tool" id="unitTool">
+        <h3>محول الوحدات</h3><p>تحويل الطول أو الوزن أو درجة الحرارة.</p>
+        <label for="unitType">نوع التحويل</label>
+        <select id="unitType" onchange="updateUnitLabels()">
+          <option value="length">كيلومتر ↔ ميل</option>
+          <option value="weight">كيلوغرام ↔ رطل</option>
+          <option value="temp">سيلسيوس ↔ فهرنهايت</option>
+        </select>
+        <label for="unitValue">القيمة</label><input id="unitValue" type="number" placeholder="أدخل القيمة">
+        <button class="btn" onclick="convertUnit()">حوّل</button>
+        <div class="result" id="unitResult" aria-live="polite">ستظهر النتيجة هنا.</div>
+      </div>
+
+      <div class="tool" id="qrTool">
+        <h3>مولد رمز QR</h3><p>أنشئ رمزاً لرابط أو نص قصير.</p>
+        <label for="qrText">الرابط أو النص</label><textarea id="qrText" placeholder="https://example.com"></textarea>
+        <button class="btn" onclick="makeQR()">إنشاء QR</button>
+        <div id="qrResult" class="result" aria-live="polite">سيظهر رمز QR هنا.</div>
+        <div class="note">لإنشاء الصورة يُرسل النص أو الرابط إلى خدمة QR خارجية. لا تستخدمه مع معلومات خاصة أو سرية.</div>
+      </div>
+
+      <div class="tool" id="tasksTool">
+        <h3>قائمة المهام</h3><p>أضف مهامك وحدد ما أنجزته. تُحفظ على هذا الجهاز فقط.</p>
+        <label for="taskInput">مهمة جديدة</label><input id="taskInput" placeholder="مثال: مراجعة الدرس">
+        <button class="btn" onclick="addTask()">إضافة مهمة</button>
+        <div id="taskList" class="result" aria-live="polite">لا توجد مهام بعد.</div>
+      </div>
+
+      <div class="tool" id="invoiceTool">
+        <h3>منشئ فاتورة بسيطة</h3><p>أنشئ فاتورة أولية قابلة للطباعة.</p>
+        <label for="invoiceName">اسم النشاط (اختياري)</label><input id="invoiceName" placeholder="اسم النشاط">
+        <label for="invoiceItem">وصف المنتج أو الخدمة</label><input id="invoiceItem" placeholder="وصف المنتج">
+        <label for="invoiceQty">الكمية</label><input id="invoiceQty" type="number" min="1" value="1">
+        <label for="invoicePrice">سعر الوحدة</label><input id="invoicePrice" type="number" min="0" step="0.01" placeholder="0">
+        <button class="btn" onclick="makeInvoice()">إنشاء الفاتورة</button>
+        <button class="btn secondary" onclick="printInvoice()">طباعة</button>
+        <div class="result" id="invoiceResult" style="white-space:pre-wrap">ستظهر الفاتورة هنا.</div>
+        <div class="note">هذه فاتورة تقديرية غير ضريبية، وليست بديلاً عن الفاتورة النظامية.</div>
+      </div>
+
+      <div class="tool" id="clockTool">
+        <h3>الساعة العالمية</h3><p>الوقت الحالي في مدن مختلفة.</p>
+        <div class="result" id="worldClock" aria-live="polite">جارٍ عرض الأوقات…</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head"><div><h2>عن أنجز</h2><p>هدفنا أن نجعل الخدمات الرقمية اليومية أبسط وأوضح.</p></div></div>
+    <div class="tool"><p style="margin:0;color:var(--muted)">أنجز مشروع قيد التطوير. سنضيف أدوات جديدة بعد تجربة النسخة الأولى ومعرفة الخدمات التي يحتاجها المستخدمون فعلاً.</p></div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap foot"><span>© 2026 أنجز ENJEZ</span><span>صُنع لتسهيل يومك.</span></div></footer>
+<script>
+function calcPercent(){
+ const a=Number(document.getElementById('amount').value), p=Number(document.getElementById('percent').value), out=document.getElementById('percentResult');
+ if(document.getElementById('amount').value===''||document.getElementById('percent').value===''){out.textContent='أدخل الرقم والنسبة أولاً.';return}
+ out.textContent=`${p}% من ${a} تساوي ${((a*p)/100).toLocaleString('ar-SA',{maximumFractionDigits:2})}`;
+}
+function countText(){
+ const t=document.getElementById('textInput').value;
+ const words=t.trim()?t.trim().split(/\s+/u).length:0;
+ const chars=[...t].length;
+ document.getElementById('textResult').textContent=`الكلمات: ${words} — الحروف: ${chars} — الحروف بدون مسافات: ${[...t.replace(/\s/gu,'')].length}`;
+}
+function makeLetter(){
+ const recipient=document.getElementById('recipient').value.trim()||'الجهة المختصة';
+ const subject=document.getElementById('subject').value.trim()||'طلب';
+ const sender=document.getElementById('sender').value.trim()||'مقدم الطلب';
+ document.getElementById('letterResult').textContent=`السلام عليكم ورحمة الله وبركاته،\n\nإلى ${recipient}\n\nالموضوع: ${subject}\n\nأتقدم إليكم بهذا الخطاب راجياً منكم التكرم بالنظر في موضوعي واتخاذ ما ترونه مناسباً. شاكرًا لكم حسن تعاونكم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير.\n\nمقدم الطلب: ${sender}\nالتاريخ: ____ / ____ / ______`;
+}
+async function copyLetter(){
+ const text=document.getElementById('letterResult').textContent;
+ try{await navigator.clipboard.writeText(text);alert('تم نسخ المسودة.')}catch(e){alert('تعذر النسخ تلقائياً؛ حدّد النص وانسخه يدوياً.')}
+}
+
+function calcDiscount(){
+ const price=document.getElementById('discountPrice').value, rate=document.getElementById('discountRate').value;
+ const out=document.getElementById('discountResult');
+ if(price===''||rate===''||Number(price)<0||Number(rate)<0||Number(rate)>100){out.textContent='أدخل سعراً صحيحاً ونسبة بين 0 و100.';return}
+ const saving=Number(price)*Number(rate)/100, finalPrice=Number(price)-saving;
+ out.textContent=`قيمة الخصم: ${saving.toFixed(2)} — السعر بعد الخصم: ${finalPrice.toFixed(2)}`;
+}
+function calcDays(){
+ const a=document.getElementById('dateStart').value,b=document.getElementById('dateEnd').value,out=document.getElementById('dateResult');
+ if(!a||!b){out.textContent='اختر التاريخين أولاً.';return}
+ const days=Math.abs(Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000;
+ out.textContent=`الفرق بين التاريخين: ${days} يوم.`;
+}
+let timerRemaining=300,timerInterval=null;
+function renderTimer(){const m=Math.floor(timerRemaining/60),s=timerRemaining%60;document.getElementById('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function startTimer(){
+ if(timerInterval)return;
+ if(timerRemaining<=0){const n=Number(document.getElementById('timerMinutes').value);if(!Number.isFinite(n)||n<1||n>1440){alert('أدخل مدة من دقيقة إلى 1440 دقيقة.');return}timerRemaining=Math.round(n*60);renderTimer()}
+ timerInterval=setInterval(()=>{timerRemaining--;renderTimer();if(timerRemaining<=0){clearInterval(timerInterval);timerInterval=null;alert('انتهى الوقت!')}},1000);
+}
+function pauseTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
+function resetTimer(){pauseTimer();const n=Number(document.getElementById('timerMinutes').value);timerRemaining=Math.max(1,Math.min(1440,Number.isFinite(n)?n:5))*60;renderTimer()}
+function formatText(){
+ const t=document.getElementById('formatInput').value;
+ const cleaned=t.split(/\r?\n/).map(x=>x.replace(/[ \t]+/g,' ').trim()).filter((x,i,a)=>x!=='' || (i>0&&a[i-1]!=='')).join('\n').trim();
+ document.getElementById('formatOutput').textContent=cleaned||'لا يوجد نص لتنسيقه.';
+}
+async function copyField(id){
+ const value=document.getElementById(id).textContent;
+ try{await navigator.clipboard.writeText(value);alert('تم النسخ.')}catch(e){alert('تعذر النسخ التلقائي؛ حدّد النص وانسخه يدوياً.')}
+}
+function makePassword(){
+ const n=Number(document.getElementById('passwordLength').value),out=document.getElementById('passwordResult');
+ if(!Number.isInteger(n)||n<8||n>64){out.textContent='اختر طولاً بين 8 و64.';return}
+ const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_';
+ const bytes=new Uint8Array(n);crypto.getRandomValues(bytes);
+ out.textContent=Array.from(bytes,b=>chars[b%chars.length]).join('');
+}
+function updateUnitLabels(){}
+function convertUnit(){
+ const type=document.getElementById('unitType').value,v=Number(document.getElementById('unitValue').value),out=document.getElementById('unitResult');
+ if(document.getElementById('unitValue').value===''||!Number.isFinite(v)){out.textContent='أدخل قيمة صحيحة.';return}
+ let result,label;
+ if(type==='length'){result=v*0.621371;label=`${v} كيلومتر = ${result.toFixed(4)} ميل`}
+ else if(type==='weight'){result=v*2.20462;label=`${v} كيلوغرام = ${result.toFixed(4)} رطل`}
+ else {result=(v*9/5)+32;label=`${v}° سيلسيوس = ${result.toFixed(2)}° فهرنهايت`}
+ out.textContent=label;
+}
+function makeQR(){
+ const value=document.getElementById('qrText').value.trim(),out=document.getElementById('qrResult');
+ if(!value){out.textContent='اكتب رابطاً أو نصاً أولاً.';return}
+ out.innerHTML='';
+ const img=document.createElement('img');img.className='qr-preview';img.alt='رمز QR';
+ img.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(value);
+ img.onerror=()=>{out.textContent='تعذر إنشاء الرمز حالياً. حاول لاحقاً.'};
+ out.appendChild(img);
+ const link=document.createElement('a');link.href=img.src;link.target='_blank';link.rel='noopener';link.textContent='فتح صورة QR';link.className='tag';out.appendChild(link);
+}
+function getTasks(){try{return JSON.parse(localStorage.getItem('enjezTasks')||'[]')}catch(e){return []}}
+function saveTasks(items){try{localStorage.setItem('enjezTasks',JSON.stringify(items))}catch(e){alert('تعذر حفظ المهام على هذا الجهاز.')}}
+function renderTasks(){
+ const items=getTasks(),list=document.getElementById('taskList');list.innerHTML='';
+ if(!items.length){list.textContent='لا توجد مهام بعد.';return}
+ items.forEach((task,i)=>{
+  const row=document.createElement('div');row.className='task-row';
+  const check=document.createElement('input');check.type='checkbox';check.checked=!!task.done;check.setAttribute('aria-label','تم إنجاز المهمة');
+  check.onchange=()=>{const a=getTasks();a[i].done=check.checked;saveTasks(a);renderTasks()};
+  const label=document.createElement('span');label.textContent=task.text;label.style.flex='1';if(task.done)label.style.textDecoration='line-through';
+  const del=document.createElement('button');del.className='btn secondary';del.textContent='حذف';del.onclick=()=>{const a=getTasks();a.splice(i,1);saveTasks(a);renderTasks()};
+  row.append(check,label,del);list.appendChild(row);
+ });
+}
+function addTask(){
+ const input=document.getElementById('taskInput'),v=input.value.trim();if(!v)return;
+ const items=getTasks();items.push({text:v,done:false});saveTasks(items);input.value='';renderTasks();
+}
+function makeInvoice(){
+ const name=document.getElementById('invoiceName').value.trim()||'فاتورة';
+ const item=document.getElementById('invoiceItem').value.trim();
+ const qty=Number(document.getElementById('invoiceQty').value),price=Number(document.getElementById('invoicePrice').value);
+ if(!item||!Number.isFinite(qty)||qty<1||!Number.isFinite(price)||price<0){document.getElementById('invoiceResult').textContent='أدخل وصفاً وكمية وسعراً صحيحاً.';return}
+ const total=qty*price;
+ document.getElementById('invoiceResult').textContent=`${name}\nالتاريخ: ${new Date().toLocaleDateString('ar-SA')}\nالوصف: ${item}\nالكمية: ${qty}\nسعر الوحدة: ${price.toFixed(2)}\nالإجمالي: ${total.toFixed(2)}\n\nفاتورة تقديرية غير ضريبية.`;
+}
+function printInvoice(){
+ const text=document.getElementById('invoiceResult').textContent;
+ if(text==='ستظهر الفاتورة هنا.'||!text.trim()){alert('أنشئ الفاتورة أولاً.');return}
+ const w=window.open('','_blank');if(!w){alert('اسمح بفتح النوافذ المنبثقة للطباعة.');return}
+ w.document.write('<html lang="ar" dir="rtl"><meta charset="utf-8"><title>فاتورة أنجز</title><body style="font-family:Tahoma,Arial;padding:32px;white-space:pre-wrap">'+text.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</body></html>');
+ w.document.close();w.print();
+}
+function updateWorldClock(){
+ const cities=[['الرياض','Asia/Riyadh'],['مكة','Asia/Riyadh'],['القاهرة','Africa/Cairo'],['لندن','Europe/London'],['نيويورك','America/New_York'],['طوكيو','Asia/Tokyo']];
+ document.getElementById('worldClock').innerHTML=cities.map(([name,zone])=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)"><span>${name}</span><b>${new Intl.DateTimeFormat('ar-SA',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date())}</b></div>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded',()=>{renderTimer();renderTasks();updateWorldClock();setInterval(updateWorldClock,30000)});
+</script>
+</body>
+</html>
